@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# Unity
+src/unity/Library/
+src/unity/Temp/
+src/unity/Obj/
+src/unity/Logs/
+src/unity/UserSettings/
+src/unity/Build/
+src/unity/Builds/
+*.csproj
+*.sln
+*.apk
