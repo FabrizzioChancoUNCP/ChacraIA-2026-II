@@ -1,0 +1,11 @@
+{
+  "casos": 21,
+  "intencion_correcta_%": 100.0,
+  "derivacion_correcta_%": 100.0,
+  "ventana_respetada_%": 90.0,
+  "etiqueta_presente_%": 76.9,
+  "segundos_promedio": 0.86,
+  "fallos": [
+    "21"
+  ]
+}
