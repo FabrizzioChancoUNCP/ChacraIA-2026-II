@@ -41,9 +41,11 @@ def obtener_modelo() -> dict:
 
 
 @app.get("/pronostico")
-def pronostico(fecha: str = Query(..., description="Fecha D en formato AAAA-MM-DD")) -> dict:
+def pronostico(fecha: str | None = Query(None, description="Fecha D en formato AAAA-MM-DD")) -> dict:
+
     try:
         try:
+            if fecha is None: raise ValueError("Falta el parámetro fecha (AAAA-MM-DD)")
             fecha_consulta = datetime.strptime(fecha, "%Y-%m-%d").date()
         except ValueError as exc:
             raise ValueError("La fecha debe tener formato AAAA-MM-DD") from exc
@@ -69,7 +71,7 @@ def pronostico(fecha: str = Query(..., description="Fecha D en formato AAAA-MM-D
 
 
 @app.get("/climatologia")
-def obtener_climatologia(mes: str = Query(..., description="Mes entre 1 y 12")) -> dict:
+def obtener_climatologia(mes: str | None = Query(None, description="Mes entre 1 y 12")) -> dict:
     try:
         try:
             mes_int = int(mes)

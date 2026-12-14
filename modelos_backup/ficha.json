@@ -1,0 +1,985 @@
+{
+  "nombre": "chacraia_mlp",
+  "version": "0.1.0",
+  "fecha_entrenamiento": "2026-12-13",
+  "ubicacion": "Huancayo (aprox. -12.07, -75.21)",
+  "datos": {
+    "fuente": "Open-Meteo (ERA5)",
+    "tipo": "reanálisis meteorológico (no estación)",
+    "periodo": "2000-2025",
+    "filas": 9497,
+    "archivo": "datos/huancayo_diario.csv",
+    "incluye_humedad": true,
+    "variables": [
+      "precipitation_mm",
+      "temperature_max_c",
+      "temperature_min_c",
+      "relative_humidity_mean_pct",
+      "month_sin",
+      "month_cos"
+    ],
+    "faltantes_eliminados": 0,
+    "fecha_inicio": "2000-01-01",
+    "fecha_fin": "2025-12-31"
+  },
+  "entrada": "ventana de 7 días anteriores: precipitación, temperatura máxima, temperatura mínima, humedad relativa si existe y mes codificado con seno/coseno",
+  "variables_entrada": [
+    "precipitation_mm",
+    "temperature_max_c",
+    "temperature_min_c",
+    "relative_humidity_mean_pct",
+    "month_sin",
+    "month_cos"
+  ],
+  "ventana_entrada_dias": 7,
+  "salida": "riesgo de daño por lluvia para 7 días (D a D+6)",
+  "clases": [
+    "bajo",
+    "medio",
+    "alto"
+  ],
+  "umbrales": {
+    "intensidad_mm_dia": {
+      "bajo": "<= 11.9000",
+      "medio": "> 11.9000 y <= 16.2000",
+      "alto": "> 16.2000",
+      "referencia": "SENAMHI, estación Huayao (Nota Técnica 001-SENAMHI-DGM-2014)",
+      "recalibrado_por_desbalance": false,
+      "p90_lluvia_diaria_entrenamiento_mm": null,
+      "p95_lluvia_diaria_entrenamiento_mm": null,
+      "metodo_recalibracion": null
+    },
+    "acumulado_3_dias_mm": {
+      "medio": ">= p90 del entrenamiento",
+      "alto": ">= p95 del entrenamiento",
+      "valores": [
+        28.4,
+        33.39999999999999
+      ],
+      "metodo": "percentiles 90 y 95 del acumulado móvil de 3 días, calculados en entrenamiento"
+    },
+    "frecuencia_alto_entrenamiento": 0.054583835946924
+  },
+  "particion": {
+    "metodo": "cronológica 70/15/15 con dos huecos de 14 días; sin mezcla aleatoria",
+    "fechas": {
+      "entrenamiento": {
+        "inicio": "2000-01-08",
+        "fin": "2018-02-20"
+      },
+      "validacion": {
+        "inicio": "2018-03-07",
+        "fin": "2022-01-22"
+      },
+      "prueba": {
+        "inicio": "2022-02-06",
+        "fin": "2025-12-25"
+      },
+      "hueco_muestras": 14
+    },
+    "muestras": {
+      "entrenamiento": 6619,
+      "validacion": 1418,
+      "prueba": 1419,
+      "descartadas_en_huecos": 28
+    },
+    "hueco_dias": 14
+  },
+  "metricas_prueba": {
+    "recall_alto_por_dia": [
+      0.7238095238095238,
+      0.580952380952381,
+      0.5428571428571428,
+      0.37142857142857144,
+      0.7904761904761904,
+      0.7333333333333333,
+      0.7523809523809524
+    ],
+    "f1_macro_por_dia": [
+      0.6068768436764733,
+      0.5396565539823385,
+      0.48302517277986484,
+      0.46086945974329235,
+      0.44964379911618946,
+      0.45706234822769964,
+      0.4626740969485161
+    ],
+    "soporte_por_dia": [
+      {
+        "bajo": 1201,
+        "medio": 113,
+        "alto": 105
+      },
+      {
+        "bajo": 1202,
+        "medio": 112,
+        "alto": 105
+      },
+      {
+        "bajo": 1203,
+        "medio": 111,
+        "alto": 105
+      },
+      {
+        "bajo": 1202,
+        "medio": 112,
+        "alto": 105
+      },
+      {
+        "bajo": 1201,
+        "medio": 113,
+        "alto": 105
+      },
+      {
+        "bajo": 1201,
+        "medio": 113,
+        "alto": 105
+      },
+      {
+        "bajo": 1201,
+        "medio": 113,
+        "alto": 105
+      }
+    ],
+    "matriz_confusion_por_dia": [
+      [
+        [
+          931,
+          254,
+          16
+        ],
+        [
+          19,
+          65,
+          29
+        ],
+        [
+          2,
+          27,
+          76
+        ]
+      ],
+      [
+        [
+          862,
+          307,
+          33
+        ],
+        [
+          17,
+          67,
+          28
+        ],
+        [
+          3,
+          41,
+          61
+        ]
+      ],
+      [
+        [
+          849,
+          247,
+          107
+        ],
+        [
+          16,
+          59,
+          36
+        ],
+        [
+          3,
+          45,
+          57
+        ]
+      ],
+      [
+        [
+          844,
+          277,
+          81
+        ],
+        [
+          16,
+          67,
+          29
+        ],
+        [
+          2,
+          64,
+          39
+        ]
+      ],
+      [
+        [
+          827,
+          165,
+          209
+        ],
+        [
+          16,
+          30,
+          67
+        ],
+        [
+          1,
+          21,
+          83
+        ]
+      ],
+      [
+        [
+          820,
+          180,
+          201
+        ],
+        [
+          16,
+          39,
+          58
+        ],
+        [
+          1,
+          27,
+          77
+        ]
+      ],
+      [
+        [
+          846,
+          161,
+          194
+        ],
+        [
+          15,
+          35,
+          63
+        ],
+        [
+          1,
+          25,
+          79
+        ]
+      ]
+    ],
+    "recall_alto_promedio": 0.6421768707482993,
+    "f1_macro_promedio": 0.49425832492491056
+  },
+  "comparacion_base": {
+    "metrica": "F1 macro promedio de los 7 días de pronóstico",
+    "trivial": 0.30567666930897364,
+    "persistencia": 0.470805082215249,
+    "climatologia": 0.30567666930897364,
+    "mlp": 0.49425832492491056
+  },
+  "metricas_lineas_base_por_dia": {
+    "trivial": [
+      {
+        "dia": 0,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3055979643765903,
+        "matriz_confusion": [
+          [
+            1201,
+            0,
+            0
+          ],
+          [
+            113,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 1,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3057357242782653,
+        "matriz_confusion": [
+          [
+            1202,
+            0,
+            0
+          ],
+          [
+            112,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 2,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.30587337909992374,
+        "matriz_confusion": [
+          [
+            1203,
+            0,
+            0
+          ],
+          [
+            111,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1203,
+          "medio": 111,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 3,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3057357242782653,
+        "matriz_confusion": [
+          [
+            1202,
+            0,
+            0
+          ],
+          [
+            112,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 4,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3055979643765903,
+        "matriz_confusion": [
+          [
+            1201,
+            0,
+            0
+          ],
+          [
+            113,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 5,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3055979643765903,
+        "matriz_confusion": [
+          [
+            1201,
+            0,
+            0
+          ],
+          [
+            113,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 6,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3055979643765903,
+        "matriz_confusion": [
+          [
+            1201,
+            0,
+            0
+          ],
+          [
+            113,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      }
+    ],
+    "persistencia": [
+      {
+        "dia": 0,
+        "recall_alto": 0.6571428571428571,
+        "precision_alto": 0.6571428571428571,
+        "f1_macro": 0.6357132154309175,
+        "matriz_confusion": [
+          [
+            1141,
+            50,
+            10
+          ],
+          [
+            53,
+            34,
+            26
+          ],
+          [
+            6,
+            30,
+            69
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 1,
+        "recall_alto": 0.44761904761904764,
+        "precision_alto": 0.44761904761904764,
+        "f1_macro": 0.5256846526850137,
+        "matriz_confusion": [
+          [
+            1112,
+            58,
+            32
+          ],
+          [
+            63,
+            23,
+            26
+          ],
+          [
+            25,
+            33,
+            47
+          ]
+        ],
+        "soporte": {
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 2,
+        "recall_alto": 0.34285714285714286,
+        "precision_alto": 0.34285714285714286,
+        "f1_macro": 0.45891048887303576,
+        "matriz_confusion": [
+          [
+            1082,
+            70,
+            51
+          ],
+          [
+            78,
+            15,
+            18
+          ],
+          [
+            40,
+            29,
+            36
+          ]
+        ],
+        "soporte": {
+          "bajo": 1203,
+          "medio": 111,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 3,
+        "recall_alto": 0.2857142857142857,
+        "precision_alto": 0.2857142857142857,
+        "f1_macro": 0.4302833746144262,
+        "matriz_confusion": [
+          [
+            1069,
+            75,
+            58
+          ],
+          [
+            82,
+            13,
+            17
+          ],
+          [
+            49,
+            26,
+            30
+          ]
+        ],
+        "soporte": {
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 4,
+        "recall_alto": 0.2571428571428571,
+        "precision_alto": 0.2571428571428571,
+        "f1_macro": 0.42813646541058215,
+        "matriz_confusion": [
+          [
+            1064,
+            75,
+            62
+          ],
+          [
+            81,
+            16,
+            16
+          ],
+          [
+            55,
+            23,
+            27
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 5,
+        "recall_alto": 0.21904761904761905,
+        "precision_alto": 0.21904761904761905,
+        "f1_macro": 0.4180972481893354,
+        "matriz_confusion": [
+          [
+            1063,
+            74,
+            64
+          ],
+          [
+            78,
+            17,
+            18
+          ],
+          [
+            59,
+            23,
+            23
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 6,
+        "recall_alto": 0.21904761904761905,
+        "precision_alto": 0.21904761904761905,
+        "f1_macro": 0.39881013030343243,
+        "matriz_confusion": [
+          [
+            1057,
+            81,
+            63
+          ],
+          [
+            83,
+            11,
+            19
+          ],
+          [
+            60,
+            22,
+            23
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      }
+    ],
+    "climatologia": [
+      {
+        "dia": 0,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3055979643765903,
+        "matriz_confusion": [
+          [
+            1201,
+            0,
+            0
+          ],
+          [
+            113,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 1,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3057357242782653,
+        "matriz_confusion": [
+          [
+            1202,
+            0,
+            0
+          ],
+          [
+            112,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 2,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.30587337909992374,
+        "matriz_confusion": [
+          [
+            1203,
+            0,
+            0
+          ],
+          [
+            111,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1203,
+          "medio": 111,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 3,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3057357242782653,
+        "matriz_confusion": [
+          [
+            1202,
+            0,
+            0
+          ],
+          [
+            112,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 4,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3055979643765903,
+        "matriz_confusion": [
+          [
+            1201,
+            0,
+            0
+          ],
+          [
+            113,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 5,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3055979643765903,
+        "matriz_confusion": [
+          [
+            1201,
+            0,
+            0
+          ],
+          [
+            113,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      },
+      {
+        "dia": 6,
+        "recall_alto": 0.0,
+        "precision_alto": 0.0,
+        "f1_macro": 0.3055979643765903,
+        "matriz_confusion": [
+          [
+            1201,
+            0,
+            0
+          ],
+          [
+            113,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0
+          ]
+        ],
+        "soporte": {
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
+        },
+        "total": 1419
+      }
+    ]
+  },
+  "confianza_por_dia": [
+    "alta",
+    "media",
+    "media",
+    "baja",
+    "alta",
+    "alta",
+    "alta"
+  ],
+  "entrenamiento": {
+    "epocas_ejecutadas": 11,
+    "mejor_epoca": 3,
+    "loss_validacion_minimo": 0.8109933137893677,
+    "historial": [
+      {
+        "epoca": 1,
+        "loss_entrenamiento": 0.9392217856187087,
+        "loss_validacion": 0.8198474049568176
+      },
+      {
+        "epoca": 2,
+        "loss_entrenamiento": 0.7965015814854548,
+        "loss_validacion": 0.817070722579956
+      },
+      {
+        "epoca": 3,
+        "loss_entrenamiento": 0.7729479464200827,
+        "loss_validacion": 0.8109933137893677
+      },
+      {
+        "epoca": 4,
+        "loss_entrenamiento": 0.7596444315635241,
+        "loss_validacion": 0.819778323173523
+      },
+      {
+        "epoca": 5,
+        "loss_entrenamiento": 0.7516763428082833,
+        "loss_validacion": 0.8198564052581787
+      },
+      {
+        "epoca": 6,
+        "loss_entrenamiento": 0.7451993731351999,
+        "loss_validacion": 0.8209643959999084
+      },
+      {
+        "epoca": 7,
+        "loss_entrenamiento": 0.739328886453922,
+        "loss_validacion": 0.8213334679603577
+      },
+      {
+        "epoca": 8,
+        "loss_entrenamiento": 0.730704943721111,
+        "loss_validacion": 0.8279340863227844
+      },
+      {
+        "epoca": 9,
+        "loss_entrenamiento": 0.7240694371553568,
+        "loss_validacion": 0.8283299207687378
+      },
+      {
+        "epoca": 10,
+        "loss_entrenamiento": 0.7217412178332989,
+        "loss_validacion": 0.8336865901947021
+      },
+      {
+        "epoca": 11,
+        "loss_entrenamiento": 0.71623251415216,
+        "loss_validacion": 0.8649865388870239
+      }
+    ],
+    "pesos_clase": [
+      0.37532705068588257,
+      5.808323860168457,
+      6.116567611694336
+    ],
+    "conteos_clase_entrenamiento": [
+      41149,
+      2659,
+      2525
+    ],
+    "dispositivo_entrenamiento": "cpu"
+  },
+  "es_demostrativo": false,
+  "advertencia_datos": "Los datos de reanálisis no son mediciones de una estación; suavizan extremos locales. El riesgo es un índice por reglas, no una pérdida medida.",
+  "limites": [
+    "datos de reanálisis o demostrativos, no necesariamente observaciones de estación",
+    "un solo punto geográfico de referencia",
+    "pocos ejemplos de riesgo alto pueden limitar el recall",
+    "no predice granizo",
+    "el riesgo es un índice definido por reglas, no una pérdida medida",
+    "la inferencia histórica requiere 7 días previos disponibles"
+  ],
+  "modelo_archivo": "modelos/chacraia_mlp.pt"
+}

@@ -27,7 +27,7 @@ def descargar_open_meteo() -> pd.DataFrame:
         "start_date": FECHA_INICIO,
         "end_date": FECHA_FIN,
         "daily": "precipitation_sum,temperature_2m_max,temperature_2m_min",
-        "models": "era5_land",
+        "models": "era5",
         "timezone": "America/Lima",
     }
     # Primero se solicita también humedad horaria; si no estuviera disponible,
@@ -56,7 +56,9 @@ def descargar_open_meteo() -> pd.DataFrame:
         )
         daily = daily.merge(humedad, on="date", how="left")
     daily["date"] = pd.to_datetime(daily["date"]).dt.strftime("%Y-%m-%d")
-    daily["source"] = "Open-Meteo ERA5-Land"
+    daily["source"] = "Open-Meteo ERA5"
+    if daily["precipitation_mm"].notna().sum() < 1000:
+        raise RuntimeError("Open-Meteo devolvió la precipitación vacía con este modelo")
     return daily
 
 
@@ -99,7 +101,7 @@ def descargar(ruta_salida: Path = ARCHIVO_SALIDA, permitir_nasa: bool = True) ->
     errores = []
     try:
         datos = descargar_open_meteo()
-        fuente = "Open-Meteo (ERA5-Land)"
+        fuente = "Open-Meteo (ERA5)"
     except Exception as exc:
         errores.append(f"Open-Meteo: {exc}")
         if not permitir_nasa:
@@ -123,7 +125,7 @@ def descargar(ruta_salida: Path = ARCHIVO_SALIDA, permitir_nasa: bool = True) ->
         "periodo_solicitado": f"{FECHA_INICIO} a {FECHA_FIN}",
         "archivo": ruta_salida.name,
         "filas": int(len(datos)),
-        "humedad_disponible": "relative_humidity_mean_pct" in datos.columns and datos["relative_humidity_mean_pct"].notna().any(),
+        "humedad_disponible": bool("relative_humidity_mean_pct" in datos.columns and datos["relative_humidity_mean_pct"].notna().any()),
         "descarga": "diaria; la humedad relativa se promedia desde valores horarios si Open-Meteo la entrega",
         "advertencia": "ERA5-Land es reanálisis, no una estación meteorológica. NASA POWER es el plan B.",
         "errores_fuente_preferida": errores,

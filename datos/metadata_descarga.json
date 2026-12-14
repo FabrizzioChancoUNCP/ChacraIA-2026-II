@@ -1,0 +1,15 @@
+{
+  "fuente": "Open-Meteo (ERA5)",
+  "ubicacion": {
+    "nombre": "Huancayo",
+    "latitud": -12.07,
+    "longitud": -75.21
+  },
+  "periodo_solicitado": "2000-01-01 a 2025-12-31",
+  "archivo": "huancayo_diario.csv",
+  "filas": 9497,
+  "humedad_disponible": true,
+  "descarga": "diaria; la humedad relativa se promedia desde valores horarios si Open-Meteo la entrega",
+  "advertencia": "ERA5-Land es reanálisis, no una estación meteorológica. NASA POWER es el plan B.",
+  "errores_fuente_preferida": []
+}

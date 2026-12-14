@@ -1,91 +1,101 @@
-# ChacraIA — Bloque 2: Datos y red neuronal
+# ChacraIA
 
-Implementación del componente de datos y MLP para estimar un **índice de riesgo de daño por lluvia** en el cultivo de papa, en Huancayo. El modelo devuelve una clase por día para hoy y los seis días siguientes: `bajo`, `medio` o `alto`.
+Asistente de riesgo por lluvias para el cultivo de papa en el Valle del Mantaro (red neuronal + chatbot).
+Un agricultor pregunta en un chat («¿Puedo aporcar esta semana?»); el chatbot consulta una API que ejecuta una
+red neuronal (MLP) y responde con el riesgo de lluvia (bajo, medio o alto) de los próximos 7 días, la ventana que
+corresponde a cada labor y medidas con fuente. **El código decide; el modelo de lenguaje solo redacta.**
 
-> **Estado de este ZIP:** la estructura inicial recibida tenía los archivos del proyecto vacíos y el entorno de ejecución no tenía conexión para descargar Open-Meteo o NASA POWER. Por eso se incluye un modelo entrenado con datos sintéticos solo para comprobar el pipeline. La ficha JSON marca `es_demostrativo: true`, la API devuelve `modo: reproduccion_historica` y `datos.tipo: sintetico_demostrativo` y se advierte que no debe usarse para orientar labores agrícolas. Para un resultado válido, descargue la serie real y vuelva a entrenar.
+> El riesgo es un índice definido por reglas, no una pérdida medida. `/pronostico` es una **reproducción histórica**,
+> no un pronóstico del futuro. El modelo no predice granizo.
 
-## 1. Entorno
+## Requisitos
+- Python 3.12 o superior
+- Internet solo para descargar los datos y para el servicio de lenguaje (sin él, el chatbot funciona en modo simple)
 
-Python 3.11 o 3.12 recomendado.
+## 1. Instalación
 
-```bash
-python -m venv .venv
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-# Linux/macOS
-source .venv/bin/activate
+**Windows (PowerShell)**
 
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+    python -m venv .venv
+    .venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
 
-## 2. Descargar los datos reales
+Si PowerShell bloquea la activación: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
 
-```bash
-python -m src.modelo.descargar_datos
-```
+**Linux / macOS**
 
-El descargador usa Open-Meteo Archive API (ERA5-Land) para Huancayo, 2000–2025. Si esa descarga falla, intenta NASA POWER. El resultado se guarda en `datos/huancayo_diario.csv` y la procedencia en `datos/metadata_descarga.json`.
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
 
-## 3. Entrenar el modelo con datos reales
+## 2. Clave del servicio de lenguaje
+Copiar `.env.example` como `.env` y completar `LLM_API_KEY` (y, si se cambia de proveedor, `LLM_BASE_URL` y `LLM_MODEL`).
+**Nunca subir `.env` al repositorio.** Sin las tres variables el chatbot responde en modo plantilla («Respuesta en modo simple»).
 
-```bash
-python -m src.modelo.entrenar --datos datos/huancayo_diario.csv --tipo-datos real
-```
+## 3. Datos y entrenamiento
+El repositorio puede traer un modelo **demostrativo** entrenado con datos sintéticos (`es_demostrativo: true` en
+`modelos/ficha.json`). Para el modelo real:
 
-Se generan o sobrescriben:
+    python -m src.modelo.descargar_datos
+    python -m src.modelo.entrenar --datos datos/huancayo_diario.csv --tipo-datos real
 
-- `modelos/chacraia_mlp.pt`: pesos del MLP, escalador, variables de entrada y climatología mensual de entrenamiento.
-- `modelos/ficha.json`: procedencia de datos, umbrales, partición, métricas por día, comparación con líneas base y confianza.
+Revisar `datos/metadata_descarga.json` (fuente y filas) y que la ficha ya no diga `es_demostrativo: true`.
+Más detalle en `datos/README.md` y `docs/bloque2_red_neuronal.md`.
 
-Si Open-Meteo no entrega humedad relativa, esta variable se excluye de la entrada y la red se entrena con precipitación, temperaturas y mes (seno/coseno).
+## 4. API real
 
-## 4. Ejecución sin conexión (solo demostración)
+    uvicorn src.api.main:app --port 8000
 
-```bash
-python -m src.modelo.generar_datos_demo
-python -m src.modelo.entrenar --datos datos/huancayo_demo_sintetico.csv --tipo-datos sintetico
-```
+Documentación interactiva: http://127.0.0.1:8000/docs
 
-Este procedimiento reproduce el estado demostrativo incluido. **No usar sus predicciones ni sus métricas como evidencia de rendimiento meteorológico real.**
+| Endpoint | Para qué sirve |
+|---|---|
+| `GET /health` | Indica si la API y el modelo están disponibles |
+| `GET /modelo` | Ficha del modelo (métricas y confianza por día) |
+| `GET /pronostico?fecha=AAAA-MM-DD` | Riesgo de 7 días (reproducción histórica) |
+| `GET /climatologia?mes=M` | Frecuencia histórica de cada nivel de riesgo en ese mes (no es pronóstico) |
 
-## 5. API real
+Errores: 400 (fecha o mes inválidos, o sin datos suficientes) y 503 (modelo no disponible).
 
-```bash
-uvicorn src.api.main:app --reload
-```
+### API simulada (solo desarrollo y pruebas)
 
-Rutas:
+    uvicorn src.api.mock:app --port 8001
 
-- `GET http://127.0.0.1:8000/health`
-- `GET http://127.0.0.1:8000/modelo`
-- `GET http://127.0.0.1:8000/pronostico?fecha=2025-02-10`
-- `GET http://127.0.0.1:8000/climatologia?mes=2`
-- Documentación interactiva: `http://127.0.0.1:8000/docs`
+Datos inventados con el mismo contrato. **No se usa en la entrega.** Se usa otro puerto para no confundirla con la real;
+para que el chatbot la use: `CHACRAIA_API_URL=http://127.0.0.1:8001`.
+Comprobar cuál corre: `http://127.0.0.1:8000/openapi.json` muestra «ChacraIA API» (real) o «ChacraIA API (MOCK)».
 
-El endpoint `/pronostico` necesita los siete días anteriores a la fecha consultada y devuelve siete resultados con probabilidades. El `modo` es siempre `reproduccion_historica`; el campo `datos.tipo` indica `real` o `sintetico_demostrativo` según el conjunto con que se entrenó el modelo.
+## 5. Interfaz de chat (con la API real levantada)
 
-La climatología es una frecuencia mensual calculada a partir del segmento de entrenamiento; **no es un pronóstico**.
+    streamlit run src/interfaz/app.py
 
 ## 6. Pruebas
 
-```bash
-pytest -q
-```
+    pytest -q
 
-Las pruebas verifican las formas de las ventanas, los huecos cronológicos, los límites de las etiquetas, las líneas base, la salida 7×3 del MLP y el contrato básico de la API.
+En Windows, si falla por permisos de la carpeta temporal: `pytest -q --basetemp=.pytest_tmp`.
 
-## 7. Diseño metodológico implementado
+### Evaluación del chatbot (21 casos) y prueba del cable (con la API real levantada)
 
-- Entrada: siete días previos, con precipitación, temperaturas, humedad opcional y mes codificado con seno/coseno.
-- Salida: siete días × tres clases.
-- Etiquetado: intensidad diaria SENAMHI Huayao (bajo hasta 11.9 mm; medio >11.9 y ≤16.2 mm; alto >16.2 mm) y acumulación móvil de tres días. Los percentiles p90/p95 del acumulado se estiman solo con entrenamiento.
-- Recalibración: si alto representa menos del 3 % de las etiquetas de entrenamiento, se usan p90/p95 de la precipitación diaria del tramo de entrenamiento, conservando la referencia SENAMHI y documentando el ajuste.
-- Partición: cronológica 70/15/15, con dos huecos de 14 días descartados. No se mezclan fechas al azar.
-- Normalización: el escalador se ajusta únicamente con las ventanas de entrenamiento.
-- Líneas base: clase más frecuente, persistencia (riesgo de ayer repetido siete días) y climatología mensual modal de entrenamiento.
-- Métricas: recall de la clase alto, F1 macro, matriz de confusión y soporte de clases para cada día de horizonte.
+    python -m scripts.evaluar_casos          # evidencias/resultados_casos.csv y resumen_casos.json
+    python -m scripts.prueba_cable           # evidencias/prueba_cable.md (acciones 1, 3 y 4)
+    python -m scripts.prueba_cable --snapshot antes
+    #   cambiar el modelo (p. ej. entrenar con --semilla 7) y reiniciar la API
+    python -m scripts.prueba_cable --snapshot despues
+    python -m scripts.prueba_cable --comparar   # evidencias/prueba_cable_modelo.md (acción 2)
+
+## 7. Estructura
+
+    src/modelo/      datos, etiquetas, partición, líneas base, entrenamiento e inferencia
+    src/api/         API real (main.py) y simulada (mock.py)
+    src/chatbot/     flujo, reglas, herramientas (cliente de la API), llm, prompts, plantillas, conocimiento
+    src/interfaz/    chat web (Streamlit)
+    conocimiento/    recomendaciones.json (medidas por labor y riesgo, con fuente)
+    tests/           pytest y casos_chatbot.csv
+    modelos/         modelo guardado y ficha.json
+    docs/            arquitectura, flujo del chatbot, guías por bloque
+    evidencias/      resultados de los 21 casos y de la prueba del cable
 
 ## 8. Limitaciones
-
-El resultado es un índice definido por reglas y no una pérdida real en kilos o soles. El modelo no predice granizo. Los datos ERA5-Land/NASA POWER representan productos de malla y no sustituyen mediciones de la parcela. Las métricas del modelo sintético incluido no son resultados científicos ni deben extrapolarse a Huancayo.
+Datos de reanálisis (no de estación) para un solo punto; riesgo por reglas, no pérdida medida; reproducción histórica;
+no predice granizo; no da productos ni dosis; no se hicieron pruebas con usuarios reales. Ver el informe, sección 7.

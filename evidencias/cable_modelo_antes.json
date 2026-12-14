@@ -1,0 +1,98 @@
+{
+  "version": "0.1.0",
+  "fecha_entrenamiento": "2026-12-13",
+  "casos": {
+    "2025-02-10": {
+      "riesgos": [
+        "medio",
+        "medio",
+        "medio",
+        "medio",
+        "alto",
+        "alto",
+        "alto"
+      ],
+      "prob_alto": [
+        0.326,
+        0.334,
+        0.416,
+        0.43,
+        0.49,
+        0.502,
+        0.452
+      ],
+      "riesgo_maximo": "medio",
+      "categoria": "aprovechar_con_cuidado",
+      "texto": "Para aporque y deshierbe miré los próximos 3 días: el riesgo máximo es medio (hoy, 2025-02-10). Aporca en el día de menor riesgo. En zonas de lluvia alta, el aporque alto protege los tubérculos de la infección aérea. El día de menor riesgo es hoy (2025-02-10).\n\nRiesgo por día: hoy 🟡 medio · mañana 🟡 medio · pasado mañana 🟡 medio\n\nCategoría: 🟡 Aprovechar con cuidado\n\nMedidas: Aporcar en el día de menor riesgo; En zonas de lluvia alta, hacer el aporque alto.\n\nFuente: La rancha de la papa en Cajamarca (Cabrera, 2008) — https://pgc-snia.inia.gob.pe:8443/jspui/bitstream/inia/745/4/Cabrera-La_Rancha_de_la_Papa_en_Cajamarca.pdf\n\nRespuesta en modo simple.\n\nEstimación del modelo (reproducción histórica). No reemplaza al SENAMHI ni a un técnico agrario."
+    },
+    "2025-03-15": {
+      "riesgos": [
+        "alto",
+        "alto",
+        "alto",
+        "alto",
+        "alto",
+        "alto",
+        "medio"
+      ],
+      "prob_alto": [
+        0.635,
+        0.568,
+        0.558,
+        0.52,
+        0.506,
+        0.462,
+        0.437
+      ],
+      "riesgo_maximo": "alto",
+      "categoria": "proteger",
+      "texto": "Para aporque y deshierbe miré los próximos 3 días: el riesgo máximo es alto (hoy, 2025-03-15). Si el suelo está muy mojado, pospón la labor. Antes de la lluvia, deja bien formados los surcos para que evacuen el agua.\n\nRiesgo por día: hoy 🔴 alto · mañana 🔴 alto · pasado mañana 🔴 alto\n\nCategoría: 🔴 Proteger o tomar medidas\n\nMedidas: Posponer la labor si el suelo está muy mojado; Dejar bien formados los surcos antes de la lluvia.\n\nFuente: Manual técnico: Manejo integrado del cultivo de papa (INIA, 2020) (respalda solo parte del texto; el resto es redacción del grupo) — https://repositorio.inia.gob.pe/bitstream/20.500.12955/1146/1/MANUAL%20T%c3%89CNICO%20-%20MANEJO%20INTEGRADO%20DEL%20CULTIVO%20DE%20PAPA.pdf\n\nRespuesta en modo simple.\n\nEstimación del modelo (reproducción histórica). No reemplaza al SENAMHI ni a un técnico agrario."
+    },
+    "2025-07-14": {
+      "riesgos": [
+        "bajo",
+        "bajo",
+        "bajo",
+        "bajo",
+        "bajo",
+        "bajo",
+        "bajo"
+      ],
+      "prob_alto": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "riesgo_maximo": "bajo",
+      "categoria": "aprovechar",
+      "texto": "Para aporque y deshierbe miré los próximos 3 días: el riesgo máximo es bajo (hoy, 2025-07-14). Buen momento para aporcar: el aporque forma surcos que ayudan a evacuar el exceso de agua de lluvia.\n\nRiesgo por día: hoy 🟢 bajo · mañana 🟢 bajo · pasado mañana 🟢 bajo\n\nCategoría: 🟢 Aprovechar\n\nMedidas: Aporcar ahora; Formar surcos que evacuen el agua de lluvia.\n\nFuente: Manual técnico: Manejo integrado del cultivo de papa (INIA, 2020) — https://repositorio.inia.gob.pe/bitstream/20.500.12955/1146/1/MANUAL%20T%c3%89CNICO%20-%20MANEJO%20INTEGRADO%20DEL%20CULTIVO%20DE%20PAPA.pdf\n\nRespuesta en modo simple.\n\nEstimación del modelo (reproducción histórica). No reemplaza al SENAMHI ni a un técnico agrario."
+    },
+    "2025-11-03": {
+      "riesgos": [
+        "bajo",
+        "bajo",
+        "medio",
+        "medio",
+        "medio",
+        "medio",
+        "medio"
+      ],
+      "prob_alto": [
+        0.081,
+        0.136,
+        0.206,
+        0.212,
+        0.289,
+        0.29,
+        0.296
+      ],
+      "riesgo_maximo": "medio",
+      "categoria": "aprovechar_con_cuidado",
+      "texto": "Para aporque y deshierbe miré los próximos 3 días: el riesgo máximo es medio (pasado mañana, 2025-11-05). Aporca en el día de menor riesgo. En zonas de lluvia alta, el aporque alto protege los tubérculos de la infección aérea. El día de menor riesgo es hoy (2025-11-03).\n\nRiesgo por día: hoy 🟢 bajo · mañana 🟢 bajo · pasado mañana 🟡 medio\n\nCategoría: 🟡 Aprovechar con cuidado\n\nMedidas: Aporcar en el día de menor riesgo; En zonas de lluvia alta, hacer el aporque alto.\n\nFuente: La rancha de la papa en Cajamarca (Cabrera, 2008) — https://pgc-snia.inia.gob.pe:8443/jspui/bitstream/inia/745/4/Cabrera-La_Rancha_de_la_Papa_en_Cajamarca.pdf\n\nRespuesta en modo simple.\n\nEstimación del modelo (reproducción histórica). No reemplaza al SENAMHI ni a un técnico agrario."
+    }
+  }
+}
