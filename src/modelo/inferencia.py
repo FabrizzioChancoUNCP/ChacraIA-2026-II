@@ -13,7 +13,8 @@ import numpy as np
 import pandas as pd
 import torch
 
-from .datos import cargar_datos, agregar_variables_calendario
+from . import datos_vivos
+from .datos import COLUMNA_HUMEDAD, cargar_datos, agregar_variables_calendario
 from .etiquetas import CLASES
 from .predecir import MLPPronosticador
 
@@ -81,11 +82,43 @@ def ficha() -> dict:
     return json.loads(RUTA_FICHA.read_text(encoding="utf-8"))
 
 
-def _preparar_entrada(fecha: date) -> np.ndarray:
+def _ventana(fecha: date) -> tuple[pd.DataFrame, dict]:
+    """Los 7 días anteriores a `fecha`: del CSV guardado y, si faltan, de Open-Meteo (datos en vivo)."""
     df = _CACHE["datos"]
     inicio = pd.Timestamp(fecha) - pd.Timedelta(days=7)
     fin = pd.Timestamp(fecha) - pd.Timedelta(days=1)
-    historia = df.loc[(df["date"] >= inicio) & (df["date"] <= fin)].copy()
+    guardados = df.loc[(df["date"] >= inicio) & (df["date"] <= fin)]
+    info = {"modo": "reproduccion_historica", "fuente_ventana": "csv_guardado", "humedad_imputada": False}
+    if len(guardados) == 7:
+        return guardados.copy(), info
+
+    ultimo = df["date"].max()
+    if fin <= ultimo or inicio < df["date"].min():       # hueco dentro de lo guardado o fecha anterior al inicio
+        raise ValueError(
+            f"No hay 7 días consecutivos de datos antes de {fecha.isoformat()}; "
+            "se necesitan datos desde la fecha de consulta menos 7 días hasta ayer.")
+    hoy = datos_vivos.hoy()
+    if fecha > hoy + timedelta(days=datos_vivos.MAX_DIAS_FUTURO):
+        raise ValueError(
+            f"Solo se puede consultar hasta {datos_vivos.MAX_DIAS_FUTURO} días después de hoy "
+            f"({(hoy + timedelta(days=datos_vivos.MAX_DIAS_FUTURO)).isoformat()}).")
+
+    desde = max(inicio, ultimo + pd.Timedelta(days=1))
+    vivos = datos_vivos.descargar_ventana(desde.date(), fin.date())
+    vivos["date"] = pd.to_datetime(vivos["date"]).dt.normalize()
+    historia = pd.concat([guardados, vivos], ignore_index=True).sort_values("date").reset_index(drop=True)
+    if COLUMNA_HUMEDAD in historia.columns and historia[COLUMNA_HUMEDAD].isna().any():
+        historia[COLUMNA_HUMEDAD] = historia[COLUMNA_HUMEDAD].fillna(df[COLUMNA_HUMEDAD].mean())
+        info["humedad_imputada"] = True                      # media del entrenamiento; se declara
+    info["fuente_ventana"] = "csv_guardado+open_meteo" if len(guardados) else "open_meteo"
+    info["modo"] = "prospectivo" if fecha > hoy else ("tiempo_real" if fecha == hoy else "reproduccion_historica")
+    return historia, info
+
+
+def _entrada_con_info(fecha: date) -> tuple[np.ndarray, dict]:
+    inicio = pd.Timestamp(fecha) - pd.Timedelta(days=7)
+    fin = pd.Timestamp(fecha) - pd.Timedelta(days=1)
+    historia, info = _ventana(fecha)
     if len(historia) != 7:
         raise ValueError(
             f"No hay 7 días consecutivos de datos antes de {fecha.isoformat()}; "
@@ -108,17 +141,26 @@ def _preparar_entrada(fecha: date) -> np.ndarray:
         raise ValueError("La forma de las variables no coincide con el escalador guardado")
     escala = np.where(escala == 0, 1.0, escala)
     normalizada = (matriz - media) / escala
-    return normalizada.reshape(1, -1).astype(np.float32)
+    return normalizada.reshape(1, -1).astype(np.float32), info
+
+
+def _preparar_entrada(fecha: date) -> np.ndarray:
+    return _entrada_con_info(fecha)[0]
 
 
 def pronosticar(fecha: date) -> list[dict]:
-    """Predice el riesgo de lluvia para D a D+6; D usa datos hasta D-1."""
+    """Predice el riesgo de lluvia para D a D+6; D usa datos hasta D-1. (Contrato 12.3: devuelve solo los 7 días.)"""
+    return pronosticar_con_info(fecha)[0]
+
+
+def pronosticar_con_info(fecha: date) -> tuple[list[dict], dict]:
+    """Igual que `pronosticar`, más el origen de la entrada: {modo, fuente_ventana, humedad_imputada}."""
     if isinstance(fecha, datetime):
         fecha = fecha.date()
     if not isinstance(fecha, date):
         raise ValueError("fecha debe ser un datetime.date")
     cargar_modelo()
-    entrada = _preparar_entrada(fecha)
+    entrada, info = _entrada_con_info(fecha)
     tensor = torch.tensor(entrada, dtype=torch.float32)
     with torch.no_grad():
         logits = _CACHE["modelo"](tensor)
@@ -136,7 +178,7 @@ def pronosticar(fecha: date) -> list[dict]:
             "riesgo": CLASES[int(clases[indice])],
             "probabilidades": probabilidades,
         })
-    return salida
+    return salida, info
 
 
 def climatologia(mes: int) -> dict:

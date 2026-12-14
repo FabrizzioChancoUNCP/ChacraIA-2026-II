@@ -1,11 +1,13 @@
 """API real de ChacraIA. La API no inventa resultados si falta el modelo."""
 from __future__ import annotations
 
+import logging
 from datetime import date, datetime
 
 from fastapi import FastAPI, HTTPException, Query
 
 from src.modelo import inferencia
+from src.modelo.datos_vivos import DatosVivosNoDisponibles
 
 app = FastAPI(
     title="ChacraIA API",
@@ -17,8 +19,11 @@ app = FastAPI(
 def _traducir_error(exc: Exception) -> HTTPException:
     if isinstance(exc, ValueError):
         return HTTPException(status_code=400, detail=str(exc))
+    if isinstance(exc, DatosVivosNoDisponibles):
+        return HTTPException(status_code=503, detail=f"No se pudieron obtener los datos recientes: {exc}")
     if isinstance(exc, (FileNotFoundError, NotImplementedError)):
         return HTTPException(status_code=503, detail=str(exc))
+    logging.getLogger("uvicorn.error").error("Error inesperado en la API", exc_info=exc)   # el traceback sale en la terminal
     return HTTPException(status_code=503, detail="No se pudo consultar el modelo en este momento.")
 
 
@@ -49,19 +54,21 @@ def pronostico(fecha: str | None = Query(None, description="Fecha D en formato A
             fecha_consulta = datetime.strptime(fecha, "%Y-%m-%d").date()
         except ValueError as exc:
             raise ValueError("La fecha debe tener formato AAAA-MM-DD") from exc
-        dias = inferencia.pronosticar(fecha_consulta)
+        dias, origen = inferencia.pronosticar_con_info(fecha_consulta)
         ficha = inferencia.ficha()
         es_demo = bool(ficha.get("es_demostrativo", False))
-        # Contrato (Maestro 8.3): `modo` es siempre "reproduccion_historica".
+        # `modo`: "reproduccion_historica" (ventana del CSV o días pasados), "tiempo_real" (fecha = hoy, con datos
+        # recientes de Open-Meteo) o "prospectivo" (fecha futura: la entrada incluye valores pronosticados).
         # El origen de los datos va en `datos`, para que el chatbot avise si son sintéticos.
         return {
             "version_modelo": ficha.get("version", "sin_version"),
             "ubicacion": "Huancayo",
-            "modo": "reproduccion_historica",
+            "modo": origen["modo"],
             "datos": {
                 "tipo": "sintetico_demostrativo" if es_demo else "real",
                 "es_demostrativo": es_demo,
             },
+            "entrada": {"fuente_ventana": origen["fuente_ventana"], "humedad_imputada": origen["humedad_imputada"]},
             "fecha_consulta": fecha_consulta.isoformat(),
             "dias": dias,
             "advertencia": ficha.get("advertencia_datos"),

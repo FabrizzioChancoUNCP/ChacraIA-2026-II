@@ -39,7 +39,7 @@ def test_fecha_invalida_da_400_aunque_no_haya_modelo(sin_modelo):
 def test_sin_datos_suficientes_da_400(monkeypatch):
     def sin_datos(fecha):
         raise ValueError("Sin datos suficientes antes de esa fecha")
-    monkeypatch.setattr(inferencia, "pronosticar", sin_datos)
+    monkeypatch.setattr(inferencia, "pronosticar_con_info", sin_datos)
     assert client.get("/pronostico", params={"fecha": "1999-01-01"}).status_code == 400
 
 

@@ -5,6 +5,22 @@ import re
 import unicodedata
 
 CIERRE = "Estimación del modelo (reproducción histórica). No reemplaza al SENAMHI ni a un técnico agrario."
+_NO_REEMPLAZA = "No reemplaza al SENAMHI ni a un técnico agrario."
+CIERRES = {
+    "reproduccion_historica": CIERRE,
+    "tiempo_real": f"Estimación del modelo (datos recientes, tiempo real). {_NO_REEMPLAZA}",
+    "prospectivo": ("Estimación del modelo (fecha futura: la entrada incluye valores pronosticados y la confiabilidad es menor). "
+                    + _NO_REEMPLAZA),
+}
+ETIQUETA_MODO = {"reproduccion_historica": "Reproducción histórica", "tiempo_real": "Datos recientes (tiempo real)",
+                 "prospectivo": "Pronóstico a futuro"}
+
+
+def cierre_para(modo: str | None) -> str:
+    """Cierre obligatorio según el origen de los datos; sin dato, el de reproducción histórica."""
+    return CIERRES.get(modo or "", CIERRE)
+
+
 AVISO_SIMPLE = "Respuesta en modo simple."
 AVISO_DEMO = "Aviso: los datos del modelo son sintéticos de demostración; no usar para decisiones agrícolas."
 SIMBOLO = {"bajo": "🟢", "medio": "🟡", "alto": "🔴"}
