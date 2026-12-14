@@ -18,16 +18,6 @@ TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "20"))
 
 
 def _cargar_env() -> None:
-<<<<<<< Updated upstream
-    ruta = RAIZ / ".env"
-    if not ruta.exists():
-        return
-    for linea in ruta.read_text(encoding="utf-8").splitlines():
-        linea = linea.strip()
-        if linea and not linea.startswith("#") and "=" in linea:
-            k, v = linea.split("=", 1)
-            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
-=======
     """Lee `.env` tolerando lo que produce Windows: BOM (Bloc de notas), CRLF, `export ` y comillas."""
     ruta = RAIZ / ".env"
     if not ruta.exists():
@@ -39,13 +29,11 @@ def _cargar_env() -> None:
         if linea and not linea.startswith("#") and "=" in linea:
             k, v = linea.split("=", 1)
             k, v = k.strip().lstrip("\ufeff"), v.strip().strip('"').strip("'")
-            if k and not os.environ.get(k):      # una variable vacía no bloquea el valor del .env
+            if k and not os.environ.get(k):
                 os.environ[k] = v
->>>>>>> Stashed changes
 
 
 _cargar_env()
-
 
 class LLMNoDisponible(Exception):
     """Sin clave/configuración, sin cuota, sin internet o respuesta inválida."""
