@@ -1,14 +1,14 @@
 {
   "nombre": "chacraia_mlp",
   "version": "0.1.0",
-  "fecha_entrenamiento": "2026-12-12",
+  "fecha_entrenamiento": "2026-12-13",
   "ubicacion": "Huancayo (aprox. -12.07, -75.21)",
   "datos": {
-    "fuente": "Datos sintéticos de demostración (generados localmente)",
-    "tipo": "sintetico_demostrativo",
+    "fuente": "Open-Meteo (ERA5)",
+    "tipo": "reanálisis meteorológico (no estación)",
     "periodo": "2000-2025",
     "filas": 9497,
-    "archivo": "datos/huancayo_demo_sintetico.csv",
+    "archivo": "datos/huancayo_diario.csv",
     "incluye_humedad": true,
     "variables": [
       "precipitation_mm",
@@ -53,12 +53,12 @@
       "medio": ">= p90 del entrenamiento",
       "alto": ">= p95 del entrenamiento",
       "valores": [
-        17.149800000000003,
-        23.844
+        28.4,
+        33.39999999999999
       ],
       "metodo": "percentiles 90 y 95 del acumulado móvil de 3 días, calculados en entrenamiento"
     },
-    "frecuencia_alto_entrenamiento": 0.05790108564535585
+    "frecuencia_alto_entrenamiento": 0.054583835946924
   },
   "particion": {
     "metodo": "cronológica 70/15/15 con dos huecos de 14 días; sin mezcla aleatoria",
@@ -87,190 +87,190 @@
   },
   "metricas_prueba": {
     "recall_alto_por_dia": [
-      0.5441176470588235,
-      0.35294117647058826,
-      0.4852941176470588,
-      0.6176470588235294,
-      0.2647058823529412,
-      0.36764705882352944,
-      0.6323529411764706
+      0.7238095238095238,
+      0.580952380952381,
+      0.5428571428571428,
+      0.37142857142857144,
+      0.7904761904761904,
+      0.7333333333333333,
+      0.7523809523809524
     ],
     "f1_macro_por_dia": [
-      0.4986363244243679,
-      0.37969548777714784,
-      0.338219928705493,
-      0.3397923578532888,
-      0.3508941027012653,
-      0.33828157843905876,
-      0.337079574666097
+      0.6068768436764733,
+      0.5396565539823385,
+      0.48302517277986484,
+      0.46086945974329235,
+      0.44964379911618946,
+      0.45706234822769964,
+      0.4626740969485161
     ],
     "soporte_por_dia": [
       {
-        "bajo": 1283,
-        "medio": 68,
-        "alto": 68
+        "bajo": 1201,
+        "medio": 113,
+        "alto": 105
       },
       {
-        "bajo": 1283,
-        "medio": 68,
-        "alto": 68
+        "bajo": 1202,
+        "medio": 112,
+        "alto": 105
       },
       {
-        "bajo": 1283,
-        "medio": 68,
-        "alto": 68
+        "bajo": 1203,
+        "medio": 111,
+        "alto": 105
       },
       {
-        "bajo": 1283,
-        "medio": 68,
-        "alto": 68
+        "bajo": 1202,
+        "medio": 112,
+        "alto": 105
       },
       {
-        "bajo": 1283,
-        "medio": 68,
-        "alto": 68
+        "bajo": 1201,
+        "medio": 113,
+        "alto": 105
       },
       {
-        "bajo": 1283,
-        "medio": 68,
-        "alto": 68
+        "bajo": 1201,
+        "medio": 113,
+        "alto": 105
       },
       {
-        "bajo": 1283,
-        "medio": 68,
-        "alto": 68
+        "bajo": 1201,
+        "medio": 113,
+        "alto": 105
       }
     ],
     "matriz_confusion_por_dia": [
       [
         [
-          994,
-          271,
-          18
+          931,
+          254,
+          16
         ],
         [
-          8,
-          29,
-          31
+          19,
+          65,
+          29
+        ],
+        [
+          2,
+          27,
+          76
+        ]
+      ],
+      [
+        [
+          862,
+          307,
+          33
+        ],
+        [
+          17,
+          67,
+          28
+        ],
+        [
+          3,
+          41,
+          61
+        ]
+      ],
+      [
+        [
+          849,
+          247,
+          107
+        ],
+        [
+          16,
+          59,
+          36
+        ],
+        [
+          3,
+          45,
+          57
+        ]
+      ],
+      [
+        [
+          844,
+          277,
+          81
+        ],
+        [
+          16,
+          67,
+          29
+        ],
+        [
+          2,
+          64,
+          39
+        ]
+      ],
+      [
+        [
+          827,
+          165,
+          209
+        ],
+        [
+          16,
+          30,
+          67
+        ],
+        [
+          1,
+          21,
+          83
+        ]
+      ],
+      [
+        [
+          820,
+          180,
+          201
+        ],
+        [
+          16,
+          39,
+          58
+        ],
+        [
+          1,
+          27,
+          77
+        ]
+      ],
+      [
+        [
+          846,
+          161,
+          194
         ],
         [
           15,
-          16,
-          37
-        ]
-      ],
-      [
-        [
-          790,
-          433,
-          60
+          35,
+          63
         ],
         [
-          11,
-          32,
-          25
-        ],
-        [
-          7,
-          37,
-          24
-        ]
-      ],
-      [
-        [
-          733,
-          227,
-          323
-        ],
-        [
-          11,
-          26,
-          31
-        ],
-        [
-          5,
-          30,
-          33
-        ]
-      ],
-      [
-        [
-          720,
-          205,
-          358
-        ],
-        [
-          11,
-          22,
-          35
-        ],
-        [
-          4,
-          22,
-          42
-        ]
-      ],
-      [
-        [
-          747,
-          407,
-          129
-        ],
-        [
-          13,
-          46,
-          9
-        ],
-        [
-          6,
-          44,
-          18
-        ]
-      ],
-      [
-        [
-          732,
-          337,
-          214
-        ],
-        [
-          11,
-          34,
-          23
-        ],
-        [
-          6,
-          37,
-          25
-        ]
-      ],
-      [
-        [
-          721,
-          165,
-          397
-        ],
-        [
-          11,
-          19,
-          38
-        ],
-        [
-          6,
-          19,
-          43
+          1,
+          25,
+          79
         ]
       ]
     ],
-    "recall_alto_promedio": 0.46638655462184875,
-    "f1_macro_promedio": 0.3689427649381027
+    "recall_alto_promedio": 0.6421768707482993,
+    "f1_macro_promedio": 0.49425832492491056
   },
   "comparacion_base": {
     "metrica": "F1 macro promedio de los 7 días de pronóstico",
-    "trivial": 0.3165556377991611,
-    "persistencia": 0.4218371682266047,
-    "climatologia": 0.3165556377991611,
-    "mlp": 0.3689427649381027
+    "trivial": 0.30567666930897364,
+    "persistencia": 0.470805082215249,
+    "climatologia": 0.30567666930897364,
+    "mlp": 0.49425832492491056
   },
   "metricas_lineas_base_por_dia": {
     "trivial": [
@@ -278,28 +278,28 @@
         "dia": 0,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3055979643765903,
         "matriz_confusion": [
           [
-            1283,
+            1201,
             0,
             0
           ],
           [
-            68,
+            113,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       },
@@ -307,28 +307,28 @@
         "dia": 1,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3057357242782653,
         "matriz_confusion": [
           [
-            1283,
+            1202,
             0,
             0
           ],
           [
-            68,
+            112,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
         },
         "total": 1419
       },
@@ -336,28 +336,28 @@
         "dia": 2,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.30587337909992374,
         "matriz_confusion": [
           [
-            1283,
+            1203,
             0,
             0
           ],
           [
-            68,
+            111,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1203,
+          "medio": 111,
+          "alto": 105
         },
         "total": 1419
       },
@@ -365,28 +365,28 @@
         "dia": 3,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3057357242782653,
         "matriz_confusion": [
           [
-            1283,
+            1202,
             0,
             0
           ],
           [
-            68,
+            112,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
         },
         "total": 1419
       },
@@ -394,28 +394,28 @@
         "dia": 4,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3055979643765903,
         "matriz_confusion": [
           [
-            1283,
+            1201,
             0,
             0
           ],
           [
-            68,
+            113,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       },
@@ -423,28 +423,28 @@
         "dia": 5,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3055979643765903,
         "matriz_confusion": [
           [
-            1283,
+            1201,
             0,
             0
           ],
           [
-            68,
+            113,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       },
@@ -452,28 +452,28 @@
         "dia": 6,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3055979643765903,
         "matriz_confusion": [
           [
-            1283,
+            1201,
             0,
             0
           ],
           [
-            68,
+            113,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       }
@@ -481,204 +481,204 @@
     "persistencia": [
       {
         "dia": 0,
-        "recall_alto": 0.5294117647058824,
-        "precision_alto": 0.5294117647058824,
-        "f1_macro": 0.6193625540629345,
+        "recall_alto": 0.6571428571428571,
+        "precision_alto": 0.6571428571428571,
+        "f1_macro": 0.6357132154309175,
         "matriz_confusion": [
           [
-            1233,
-            37,
-            13
+            1141,
+            50,
+            10
           ],
           [
-            24,
-            25,
-            19
+            53,
+            34,
+            26
           ],
           [
-            26,
             6,
-            36
+            30,
+            69
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       },
       {
         "dia": 1,
-        "recall_alto": 0.35294117647058826,
-        "precision_alto": 0.35294117647058826,
-        "f1_macro": 0.460127152965629,
+        "recall_alto": 0.44761904761904764,
+        "precision_alto": 0.44761904761904764,
+        "f1_macro": 0.5256846526850137,
         "matriz_confusion": [
           [
-            1205,
-            53,
-            25
+            1112,
+            58,
+            32
           ],
           [
-            43,
-            6,
-            19
+            63,
+            23,
+            26
           ],
           [
-            35,
-            9,
-            24
+            25,
+            33,
+            47
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
         },
         "total": 1419
       },
       {
         "dia": 2,
-        "recall_alto": 0.16176470588235295,
-        "precision_alto": 0.16176470588235295,
-        "f1_macro": 0.38448489294392735,
+        "recall_alto": 0.34285714285714286,
+        "precision_alto": 0.34285714285714286,
+        "f1_macro": 0.45891048887303576,
         "matriz_confusion": [
           [
-            1178,
-            56,
-            49
+            1082,
+            70,
+            51
           ],
           [
-            55,
-            5,
-            8
+            78,
+            15,
+            18
           ],
           [
-            50,
-            7,
-            11
+            40,
+            29,
+            36
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1203,
+          "medio": 111,
+          "alto": 105
         },
         "total": 1419
       },
       {
         "dia": 3,
-        "recall_alto": 0.1323529411764706,
-        "precision_alto": 0.1323529411764706,
-        "f1_macro": 0.38422508520165666,
+        "recall_alto": 0.2857142857142857,
+        "precision_alto": 0.2857142857142857,
+        "f1_macro": 0.4302833746144262,
         "matriz_confusion": [
           [
-            1177,
-            55,
-            51
+            1069,
+            75,
+            58
           ],
           [
-            53,
-            7,
-            8
+            82,
+            13,
+            17
           ],
           [
-            53,
-            6,
-            9
+            49,
+            26,
+            30
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
         },
         "total": 1419
       },
       {
         "dia": 4,
-        "recall_alto": 0.08823529411764706,
-        "precision_alto": 0.08823529411764706,
-        "f1_macro": 0.3589358580532758,
+        "recall_alto": 0.2571428571428571,
+        "precision_alto": 0.2571428571428571,
+        "f1_macro": 0.42813646541058215,
         "matriz_confusion": [
           [
-            1174,
-            56,
-            53
+            1064,
+            75,
+            62
           ],
           [
-            54,
-            5,
-            9
+            81,
+            16,
+            16
           ],
           [
             55,
-            7,
-            6
+            23,
+            27
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       },
       {
         "dia": 5,
-        "recall_alto": 0.08823529411764706,
-        "precision_alto": 0.08823529411764706,
-        "f1_macro": 0.35841624256873444,
+        "recall_alto": 0.21904761904761905,
+        "precision_alto": 0.21904761904761905,
+        "f1_macro": 0.4180972481893354,
         "matriz_confusion": [
           [
-            1172,
-            55,
-            56
+            1063,
+            74,
+            64
           ],
           [
-            57,
-            5,
-            6
+            78,
+            17,
+            18
           ],
           [
-            54,
-            8,
-            6
+            59,
+            23,
+            23
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       },
       {
         "dia": 6,
-        "recall_alto": 0.11764705882352941,
-        "precision_alto": 0.11764705882352941,
-        "f1_macro": 0.3873083917900753,
+        "recall_alto": 0.21904761904761905,
+        "precision_alto": 0.21904761904761905,
+        "f1_macro": 0.39881013030343243,
         "matriz_confusion": [
           [
-            1170,
-            56,
-            57
+            1057,
+            81,
+            63
           ],
           [
-            56,
-            9,
-            3
+            83,
+            11,
+            19
           ],
           [
-            57,
-            3,
-            8
+            60,
+            22,
+            23
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       }
@@ -688,28 +688,28 @@
         "dia": 0,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3055979643765903,
         "matriz_confusion": [
           [
-            1283,
+            1201,
             0,
             0
           ],
           [
-            68,
+            113,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       },
@@ -717,28 +717,28 @@
         "dia": 1,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3057357242782653,
         "matriz_confusion": [
           [
-            1283,
+            1202,
             0,
             0
           ],
           [
-            68,
+            112,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
         },
         "total": 1419
       },
@@ -746,28 +746,28 @@
         "dia": 2,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.30587337909992374,
         "matriz_confusion": [
           [
-            1283,
+            1203,
             0,
             0
           ],
           [
-            68,
+            111,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1203,
+          "medio": 111,
+          "alto": 105
         },
         "total": 1419
       },
@@ -775,28 +775,28 @@
         "dia": 3,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3057357242782653,
         "matriz_confusion": [
           [
-            1283,
+            1202,
             0,
             0
           ],
           [
-            68,
+            112,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1202,
+          "medio": 112,
+          "alto": 105
         },
         "total": 1419
       },
@@ -804,28 +804,28 @@
         "dia": 4,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3055979643765903,
         "matriz_confusion": [
           [
-            1283,
+            1201,
             0,
             0
           ],
           [
-            68,
+            113,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       },
@@ -833,28 +833,28 @@
         "dia": 5,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3055979643765903,
         "matriz_confusion": [
           [
-            1283,
+            1201,
             0,
             0
           ],
           [
-            68,
+            113,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       },
@@ -862,117 +862,117 @@
         "dia": 6,
         "recall_alto": 0.0,
         "precision_alto": 0.0,
-        "f1_macro": 0.3165556377991611,
+        "f1_macro": 0.3055979643765903,
         "matriz_confusion": [
           [
-            1283,
+            1201,
             0,
             0
           ],
           [
-            68,
+            113,
             0,
             0
           ],
           [
-            68,
+            105,
             0,
             0
           ]
         ],
         "soporte": {
-          "bajo": 1283,
-          "medio": 68,
-          "alto": 68
+          "bajo": 1201,
+          "medio": 113,
+          "alto": 105
         },
         "total": 1419
       }
     ]
   },
   "confianza_por_dia": [
-    "media",
-    "baja",
-    "media",
     "alta",
+    "media",
+    "media",
     "baja",
-    "baja",
+    "alta",
+    "alta",
     "alta"
   ],
   "entrenamiento": {
     "epocas_ejecutadas": 11,
     "mejor_epoca": 3,
-    "loss_validacion_minimo": 0.9261037111282349,
+    "loss_validacion_minimo": 0.8109933137893677,
     "historial": [
       {
         "epoca": 1,
-        "loss_entrenamiento": 1.0481911255763128,
-        "loss_validacion": 0.9435592293739319
+        "loss_entrenamiento": 0.9392217856187087,
+        "loss_validacion": 0.8198474049568176
       },
       {
         "epoca": 2,
-        "loss_entrenamiento": 0.9742008768595182,
-        "loss_validacion": 0.9337798357009888
+        "loss_entrenamiento": 0.7965015814854548,
+        "loss_validacion": 0.817070722579956
       },
       {
         "epoca": 3,
-        "loss_entrenamiento": 0.9607762052462652,
-        "loss_validacion": 0.9261037111282349
+        "loss_entrenamiento": 0.7729479464200827,
+        "loss_validacion": 0.8109933137893677
       },
       {
         "epoca": 4,
-        "loss_entrenamiento": 0.9527652733601056,
-        "loss_validacion": 0.9290215373039246
+        "loss_entrenamiento": 0.7596444315635241,
+        "loss_validacion": 0.819778323173523
       },
       {
         "epoca": 5,
-        "loss_entrenamiento": 0.9440041081263468,
-        "loss_validacion": 0.9302054047584534
+        "loss_entrenamiento": 0.7516763428082833,
+        "loss_validacion": 0.8198564052581787
       },
       {
         "epoca": 6,
-        "loss_entrenamiento": 0.9367108551355509,
-        "loss_validacion": 0.9262953996658325
+        "loss_entrenamiento": 0.7451993731351999,
+        "loss_validacion": 0.8209643959999084
       },
       {
         "epoca": 7,
-        "loss_entrenamiento": 0.9280528861742753,
-        "loss_validacion": 0.9267331957817078
+        "loss_entrenamiento": 0.739328886453922,
+        "loss_validacion": 0.8213334679603577
       },
       {
         "epoca": 8,
-        "loss_entrenamiento": 0.9236671156608142,
-        "loss_validacion": 0.9347997903823853
+        "loss_entrenamiento": 0.730704943721111,
+        "loss_validacion": 0.8279340863227844
       },
       {
         "epoca": 9,
-        "loss_entrenamiento": 0.9170405509380194,
-        "loss_validacion": 0.9310998320579529
+        "loss_entrenamiento": 0.7240694371553568,
+        "loss_validacion": 0.8283299207687378
       },
       {
         "epoca": 10,
-        "loss_entrenamiento": 0.9113116172643808,
-        "loss_validacion": 0.9355298280715942
+        "loss_entrenamiento": 0.7217412178332989,
+        "loss_validacion": 0.8336865901947021
       },
       {
         "epoca": 11,
-        "loss_entrenamiento": 0.9011452484589356,
-        "loss_validacion": 0.9303016066551208
+        "loss_entrenamiento": 0.71623251415216,
+        "loss_validacion": 0.8649865388870239
       }
     ],
     "pesos_clase": [
-      0.37491706013679504,
-      6.262908935546875,
-      5.777902603149414
+      0.37532705068588257,
+      5.808323860168457,
+      6.116567611694336
     ],
     "conteos_clase_entrenamiento": [
-      41194,
-      2466,
-      2673
+      41149,
+      2659,
+      2525
     ],
     "dispositivo_entrenamiento": "cpu"
   },
-  "es_demostrativo": true,
-  "advertencia_datos": "MODELO DEMOSTRATIVO ENTRENADO CON DATOS SINTÉTICOS. NO UTILIZAR PARA DECISIONES AGRÍCOLAS. Descargue Open-Meteo ERA5-Land o NASA POWER y vuelva a entrenar.",
+  "es_demostrativo": false,
+  "advertencia_datos": "Los datos de reanálisis no son mediciones de una estación; suavizan extremos locales. El riesgo es un índice por reglas, no una pérdida medida.",
   "limites": [
     "datos de reanálisis o demostrativos, no necesariamente observaciones de estación",
     "un solo punto geográfico de referencia",

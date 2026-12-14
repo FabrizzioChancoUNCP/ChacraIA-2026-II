@@ -4,7 +4,7 @@
   "derivacion_correcta_%": 100.0,
   "ventana_respetada_%": 90.0,
   "etiqueta_presente_%": 76.9,
-  "segundos_promedio": 0.86,
+  "segundos_promedio": 0.09,
   "fallos": [
     "21"
   ]

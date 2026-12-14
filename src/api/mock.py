@@ -57,8 +57,10 @@ def modelo() -> dict:
 
 
 @app.get("/pronostico")
-def pronostico(fecha: str = Query(...)) -> dict:
+def pronostico(fecha: str | None = Query(None)) -> dict:
     try:
+        if fecha is None: 
+            raise ValueError("Falta el parámetro fecha (AAAA-MM-DD)")
         d = datetime.strptime(fecha, "%Y-%m-%d").date()
     except ValueError:
         raise HTTPException(status_code=400, detail="La fecha debe tener formato AAAA-MM-DD")
@@ -80,7 +82,7 @@ def pronostico(fecha: str = Query(...)) -> dict:
 
 
 @app.get("/climatologia")
-def climatologia(mes: str = Query(...)) -> dict:
+def climatologia(mes: str | None = Query(None)) -> dict:
     try:
         m = int(mes)
     except ValueError:
