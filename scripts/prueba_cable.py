@@ -12,6 +12,10 @@ import argparse
 import json
 import os
 import sys
+<<<<<<< Updated upstream
+=======
+import time
+>>>>>>> Stashed changes
 from datetime import datetime
 from pathlib import Path
 
@@ -37,6 +41,7 @@ def si(ok: bool) -> str:
     return "sí" if ok else "NO"
 
 
+<<<<<<< Updated upstream
 def verificar_api_real() -> tuple[str, bool]:
     """Falla si no hay API, si no tiene modelo o si es el MOCK. Devuelve (título, es_demostrativo)."""
     try:
@@ -52,6 +57,45 @@ def verificar_api_real() -> tuple[str, bool]:
     return titulo, bool(ficha.get("es_demostrativo"))
 
 
+=======
+def verificar_api_real(espera: float = 25.0) -> tuple[str, bool]:
+    """Falla si no hay API, si no tiene modelo o si es el MOCK. Devuelve (título, es_demostrativo).
+
+    Reintenta hasta `espera` segundos: sirve justo después de reiniciar uvicorn, que tarda en cargar el modelo.
+    """
+    limite, exc = time.monotonic() + espera, None
+    while True:
+        try:
+            titulo = requests.get(f"{API}/openapi.json", timeout=5).json()["info"]["title"]
+            salud = requests.get(f"{API}/health", timeout=5).json()
+            ficha = requests.get(f"{API}/modelo", timeout=5).json() if salud.get("modelo_cargado") else {}
+            if salud.get("modelo_cargado") or time.monotonic() >= limite:
+                break
+        except (requests.RequestException, KeyError, ValueError) as e:
+            exc = e
+            if time.monotonic() >= limite:
+                sys.exit(f"No hay API en {API} ({exc.__class__.__name__}).\n"
+                         "Levántala en OTRA terminal (con el entorno virtual activado) y vuelve a correr este comando:\n"
+                         "    uvicorn src.api.main:app --port 8000\n"
+                         "Si acabas de reentrenar, la API se apagó con Ctrl+C: hay que volver a levantarla antes del snapshot.")
+        time.sleep(1.5)
+    if "MOCK" in titulo.upper():
+        sys.exit(f"En {API} corre el MOCK ({titulo}). La prueba debe hacerse con la API real (src.api.main:app).")
+    if not salud.get("modelo_cargado"):
+        sys.exit(f"La API en {API} responde, pero sin modelo cargado (revisa modelos/chacraia_mlp.pt y ficha.json).")
+    return titulo, bool(ficha.get("es_demostrativo"))
+
+
+def estado_llm() -> str:
+    """Explica por qué el servicio de lenguaje no está disponible, sin mostrar la clave."""
+    env = llm.RAIZ / ".env"
+    faltan = [k for k, v in zip(("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"), llm._cfg()) if not v]
+    pista = ("No existe el archivo .env en " + str(env) + " (copia .env.example como .env; ojo con que no quede como .env.txt)."
+             if not env.exists() else f"Existe {env}, pero no se leyeron: {', '.join(faltan)}. Revisa nombres, que no haya líneas vacías tras '=' y guárdalo como UTF-8.")
+    return f"El servicio de lenguaje no está configurado. {pista}"
+
+
+>>>>>>> Stashed changes
 # ---------- Acción 1: se apaga la API ----------
 def accion1():
     herramientas.URL_BASE = API_MUERTA
@@ -86,7 +130,11 @@ def accion3():
 def accion4():
     titulo = "4. Se bloquea el servicio de lenguaje"
     if not llm.disponible():
+<<<<<<< Updated upstream
         return titulo, False, "El servicio de lenguaje no está configurado (LLM_API_KEY, LLM_BASE_URL, LLM_MODEL en .env): configúralo para que la prueba tenga sentido."
+=======
+        return titulo, False, estado_llm()
+>>>>>>> Stashed changes
     antes = Chatbot().responder(MSG, FECHAS[0])
     previa = os.environ["LLM_API_KEY"]
     os.environ["LLM_API_KEY"] = "clave-invalida-prueba-cable"      # el servicio responde 401
@@ -155,6 +203,11 @@ def main() -> int:
     for fn in (accion1, accion3, accion4):
         nombre, ok, det = fn()
         print("OK   " if ok else "FALLA", nombre)
+<<<<<<< Updated upstream
+=======
+        if not ok:
+            print("      ->", det.strip().splitlines()[0][:300])
+>>>>>>> Stashed changes
         secciones.append(f"## {nombre}\n\n**{'CUMPLE' if ok else 'FALLA'}**\n\n{det}")
         if not ok:
             fallos.append(nombre)
