@@ -1,6 +1,10 @@
 # Prueba del cable (acciones 1, 3 y 4)
 
+<<<<<<< Updated upstream
 Fecha: 2026-12-13 21:41 · API: http://127.0.0.1:8000 (ChacraIA API)
+=======
+Fecha: 2026-12-13 23:37 · API: http://127.0.0.1:8000 (ChacraIA API)
+>>>>>>> Stashed changes
 
 La acción 2 (cambiar el modelo) está en `prueba_cable_modelo.md`.
 
@@ -63,6 +67,29 @@ Respuesta del 2025-03-15:
 
 ## 4. Se bloquea el servicio de lenguaje
 
+<<<<<<< Updated upstream
 **FALLA**
 
 El servicio de lenguaje no está configurado (LLM_API_KEY, LLM_BASE_URL, LLM_MODEL en .env): configúralo para que la prueba tenga sentido.
+=======
+**CUMPLE**
+
+Con la clave válida el modo fue **plantilla**. Con la clave bloqueada: modo **plantilla**, motivo `servicio: El servicio de lenguaje respondió 401`.
+
+> Para aporque y deshierbe miré los próximos 3 días: el riesgo máximo es medio (hoy, 2025-02-10). Aporca en el día de menor riesgo. En zonas de lluvia alta, el aporque alto protege los tubérculos de la infección aérea. El día de menor riesgo es hoy (2025-02-10).
+>
+> Riesgo por día: hoy 🟡 medio · mañana 🟡 medio · pasado mañana 🟡 medio
+>
+> Categoría: 🟡 Aprovechar con cuidado
+>
+> Medidas: Aporcar en el día de menor riesgo; En zonas de lluvia alta, hacer el aporque alto.
+>
+> Fuente: La rancha de la papa en Cajamarca (Cabrera, 2008) — https://pgc-snia.inia.gob.pe:8443/jspui/bitstream/inia/745/4/Cabrera-La_Rancha_de_la_Papa_en_Cajamarca.pdf
+>
+> Respuesta en modo simple.
+>
+> Estimación del modelo (reproducción histórica). No reemplaza al SENAMHI ni a un técnico agrario.
+
+- Avisa «Respuesta en modo simple»: sí
+- Mismos datos (riesgo máximo medio): sí
+>>>>>>> Stashed changes
