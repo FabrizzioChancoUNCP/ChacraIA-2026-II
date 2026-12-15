@@ -181,8 +181,9 @@ class Chatbot:
              "fecha": f_msg or (None if msg_inv else ui), "fecha_invalida": msg_inv or (ui_inv and f_msg is None),
              "sin_garantia": False, **extra}
         r = self._atender(p)
-        if r.usa_modelo and CIERRE not in r.texto:      # cierre obligatorio con datos del modelo
-            r.texto = f"{r.texto}\n\n{CIERRE}"
+        cierre = P.cierre_para((r.meta or {}).get("modo_datos"))
+        if r.usa_modelo and cierre not in r.texto and CIERRE not in r.texto:   # cierre obligatorio con datos del modelo
+            r.texto = f"{r.texto}\n\n{cierre}"
         return r
 
     # ---------- estado ----------
@@ -296,7 +297,8 @@ class Chatbot:
         cuerpo, modo, motivo = self._redactar(ctx)
         texto = P.ensamblar(ctx, cuerpo, simple=(modo == "plantilla"))
         meta = {"labor": labor, "ventana_dias": ctx["ventana_dias"], "usa_tendencia": bool(ctx.get("tendencia")),
-                "riesgo_maximo": ctx["riesgo_maximo"], "categoria": ctx.get("categoria"), "ampliada": ctx["ventana_ampliada"]}
+                "riesgo_maximo": ctx["riesgo_maximo"], "categoria": ctx.get("categoria"), "ampliada": ctx["ventana_ampliada"],
+                "modo_datos": pron.get("modo")}
         return self._ok(Respuesta(texto, p["intent"], usa_modelo=True, modo=modo, motivo_plantilla=motivo, meta=meta))
 
     def _solo_tendencia(self, p: dict) -> Respuesta:

@@ -41,7 +41,7 @@ def _cargar_env() -> None:
             k, v = k.strip().lstrip("\ufeff"), v.strip().strip('"').strip("'")
             if k and not os.environ.get(k):      # una variable vacía no bloquea el valor del .env
                 os.environ[k] = v
->>>>>>> Stashed changes
+>>>>>>> Stashed chansges
 
 
 _cargar_env()
